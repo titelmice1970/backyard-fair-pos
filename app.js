@@ -4,18 +4,19 @@
 // Menu seed: Google Sheet 1T-f5KwNC9d8m0U-xTEHGhb-Zx02e6Ez38NxQ7VS05jA, read 2026-12-09.
 // The sheet has no category names: groups are separated by empty rows, names below are ours.
 // Drinks have no price in the sheet: 120 THB each, given by the owner in chat 2026-12-09.
+// English names = the fair menu poster (~/Documents/Backyard-xmas-fair/menu/menu.json, SPEC §3 name map).
 const SEED = [
-  ['Drinks', 'Мохито', 120], ['Drinks', 'Распберри', 120], ['Drinks', 'Лемонграсс', 120],
-  ['Drinks', 'Драгон', 120], ['Drinks', 'Пэйжн', 120], ['Drinks', 'Вода', 120],
-  ['Main Dishes', 'Хот доги свиной', 150], ['Main Dishes', 'Куриные крылья', 150],
+  ['Drinks', 'Mojito', 120], ['Drinks', 'Raspberry', 120], ['Drinks', 'Lemongrass', 120],
+  ['Drinks', 'Dragon fruit', 120], ['Drinks', 'Passion fruit', 120], ['Drinks', 'Water', 120],
+  ['Main Dishes', 'Pork hot dog', 150], ['Main Dishes', 'Chicken wings', 150],
   ['Main Dishes', 'Baked potatoes', 70], ['Main Dishes', 'Potato wedges', 70],
-  ['Main Dishes', 'Cole slow', 50], ['Main Dishes', 'Pickled mix', 20],
-  ['Main Dishes', 'Nuggets and potato wedges', 150], ['Main Dishes', 'Ceasar sandwich', 120],
+  ['Main Dishes', 'Coleslaw', 50], ['Main Dishes', 'Pickled mix', 20],
+  ['Main Dishes', 'Nuggets & potato wedges', 150], ['Main Dishes', 'Caesar sandwich', 120],
   ['Main Dishes', 'Brisket sandwich', 150], ['Main Dishes', 'Sausages (portion)', 80],
   ['Other', 'Cake pops', 30], ['Other', 'Banana bread', 50],
-  ['Sauces', 'Bbq sauce', 20], ['Sauces', 'Ketchup', 20], ['Sauces', 'Mayo', 20],
-  ['Sauces', 'Sweet chillie', 20], ['Sauces', 'Caesar sauce', 20], ['Sauces', 'Mustard', 20],
-  ['Sauces', 'Jalapeño', 20], ['Sauces', 'Garlic sauce', 20],
+  ['Sauces', 'BBQ', 20], ['Sauces', 'Ketchup', 20], ['Sauces', 'Mayo', 20],
+  ['Sauces', 'Sweet chili', 20], ['Sauces', 'Caesar', 20], ['Sauces', 'Mustard', 20],
+  ['Sauces', 'Jalapeño', 20], ['Sauces', 'Garlic', 20],
 ].map(([cat, name, price], i) => ({ id: 'm' + (i + 1), cat, name, price }));
 
 const KEY = 'backyard-fair-pos';
@@ -24,6 +25,12 @@ try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {
   S = null; localStorage.setItem(KEY + '-unreadable-' + Date.now(), localStorage.getItem(KEY));
 }
 if (!S) S = { menu: SEED, orders: [], nextNo: 1, cart: {}, pin: null, nextId: SEED.length + 1 };
+// Phones that opened an earlier build keep their saved menu: rename the old sheet names in place.
+const RENAME = { 'Мохито': 'Mojito', 'Распберри': 'Raspberry', 'Лемонграсс': 'Lemongrass', 'Драгон': 'Dragon fruit',
+  'Пэйжн': 'Passion fruit', 'Вода': 'Water', 'Хот доги свиной': 'Pork hot dog', 'Куриные крылья': 'Chicken wings',
+  'Cole slow': 'Coleslaw', 'Nuggets and potato wedges': 'Nuggets & potato wedges', 'Ceasar sandwich': 'Caesar sandwich',
+  'Bbq sauce': 'BBQ', 'Sweet chillie': 'Sweet chili', 'Caesar sauce': 'Caesar', 'Garlic sauce': 'Garlic' };
+for (const m of S.menu) if (RENAME[m.name]) m.name = RENAME[m.name];
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { alert('Could not save on this phone: ' + e.message + '\nExport the CSV now.'); }

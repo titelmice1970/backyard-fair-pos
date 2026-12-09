@@ -1,5 +1,5 @@
 // Offline cache of the app shell. Bump VERSION on every deploy.
-const VERSION = 'bypos-v3';
+const VERSION = 'bypos-v4';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'logo-white.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
   'oswald-cyr.woff2', 'oswald-lat.woff2'];
