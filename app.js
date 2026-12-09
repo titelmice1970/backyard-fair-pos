@@ -201,7 +201,7 @@ function renderSummary() {
       <button class="big dark" id="exportCsv">EXPORT ORDERS (CSV)</button>
       <button class="big dark" id="editMenu">EDIT MENU (PIN)</button>
       <button class="big danger" id="resetAll">START NEW FAIR (PIN)</button>
-    </div>`;
+    </div><p class="hint">App version 5 (English menu)</p>`;
   $('#exportCsv').onclick = exportCsv;
   $('#editMenu').onclick = () => askPin(editMenu);
   $('#resetAll').onclick = () => askPin(resetAll);
@@ -324,4 +324,4 @@ async function shareReceipt(o) {
 }
 
 render();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
