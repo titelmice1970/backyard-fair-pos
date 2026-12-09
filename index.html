@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Backyard POS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Backyard POS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <img src="logo-white.png" alt="The Backyard" class="logo">
+  <nav id="tabs">
+    <button data-tab="pos" class="on">POS</button>
+    <button data-tab="active">ACTIVE <span id="activeCount"></span></button>
+    <button data-tab="history">HISTORY</button>
+    <button data-tab="summary">SUMMARY</button>
+  </nav>
+</header>
+
+<main>
+  <section id="pos" class="tab on">
+    <div id="cats"></div>
+    <div id="products"></div>
+  </section>
+  <section id="active" class="tab"></section>
+  <section id="history" class="tab"></section>
+  <section id="summary" class="tab"></section>
+</main>
+
+<div id="cart">
+  <div id="cartHead"><span>CURRENT ORDER</span><button id="clearCart" class="link">Clear</button></div>
+  <div id="cartLines"></div>
+  <div id="cartFoot"><div id="cartTotal">TOTAL: 0 THB</div><button id="createOrder" class="big">CREATE ORDER</button></div>
+</div>
+
+<div id="modal" hidden><div id="modalBox"></div></div>
+<div id="receipt"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
